@@ -1,0 +1,20 @@
+schema_version: 1
+workflow_id: harmonizecms_table
+renderer: harmonizecms
+description: Render a harmonizecms dataset mapping and datapaths profile from a project context package.
+
+artifacts:
+  dataset:
+    path: conf/datasets/{dataset_dir}/{dataset_file}
+  datapaths:
+    path: conf/datapaths/{profile_name}.yaml
+
+dataset_keys:
+  - table_name
+  - description
+  - path_pattern
+  - columns
+
+datapaths_keys:
+  - name
+  - dirs

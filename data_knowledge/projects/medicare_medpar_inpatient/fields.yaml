@@ -1,0 +1,86 @@
+schema_version: 1
+
+fields:
+  bene_id:
+    lexicon_term: bene_id
+    evidence:
+      status: existing_mapping_schema_unverified
+      resources: [medpar_existing_mapping]
+    mapping:
+      source: [bene_id, intbid, bid_5333_1, bid_5333_3, bid_5333_5]
+      type: VARCHAR
+      cast:
+        "*": "TRY_CAST({column_name} AS VARCHAR)"
+
+  year:
+    lexicon_term: year
+    evidence:
+      status: existing_mapping_schema_unverified
+      resources: [medpar_existing_mapping]
+    mapping:
+      source: [medpar_yr_num]
+      type: INT
+      cast:
+        "*": "TRY_CAST({column_name} AS INT)"
+
+  admission_date:
+    lexicon_term: admission_date
+    evidence:
+      status: existing_mapping_date_cast_schema_unverified
+      resources: [medpar_existing_mapping]
+    mapping:
+      type: DATE
+      description: Date of admission.
+      source: [medpar_admsn_dt, admsn_dt, admsndt]
+      cast:
+        VARCHAR: "CASE WHEN {column_name} ~ '^[0-9]{{8}}$' AND {column_name} NOT IN ('00000000') THEN CAST(STRFTIME('%Y-%m-%d', STRPTIME({column_name}, '%Y%m%d')) AS DATE) WHEN {column_name} ~ '^[0-9]{{7}}$' AND CAST(SUBSTR({column_name}, 5, 3) AS INTEGER) BETWEEN 1 AND 366 THEN CAST(STRFTIME('%Y-%m-%d', STRPTIME({column_name}, '%Y%j')) AS DATE) ELSE NULL END"
+        DOUBLE: "CASE WHEN {column_name} IS NOT NULL AND CAST({column_name} AS INT) BETWEEN 1900001 AND 2099366 THEN CAST(STRFTIME('%Y-%m-%d', STRPTIME(CAST(CAST({column_name} AS INT) AS VARCHAR), '%Y%j')) AS DATE) ELSE NULL END"
+        "*": "TRY_CAST({column_name} AS DATE)"
+
+  discharge_date:
+    lexicon_term: discharge_date
+    evidence:
+      status: existing_mapping_date_cast_schema_unverified
+      resources: [medpar_existing_mapping]
+    mapping:
+      type: DATE
+      source: [medpar_dschrg_dt, dschrg_dt, dschrgdt]
+      cast:
+        VARCHAR: "CASE WHEN {column_name} ~ '^[0-9]{{8}}$' AND {column_name} NOT IN ('00000000') THEN CAST(STRFTIME('%Y-%m-%d', STRPTIME({column_name}, '%Y%m%d')) AS DATE) WHEN {column_name} ~ '^[0-9]{{7}}$' AND CAST(SUBSTR({column_name}, 5, 3) AS INTEGER) BETWEEN 1 AND 366 THEN CAST(STRFTIME('%Y-%m-%d', STRPTIME({column_name}, '%Y%j')) AS DATE) ELSE NULL END"
+        DOUBLE: "CASE WHEN {column_name} IS NOT NULL AND CAST({column_name} AS INT) BETWEEN 1900001 AND 2099366 THEN CAST(STRFTIME('%Y-%m-%d', STRPTIME(CAST(CAST({column_name} AS INT) AS VARCHAR), '%Y%j')) AS DATE) ELSE NULL END"
+        "*": "TRY_CAST({column_name} AS DATE)"
+
+  diagnoses:
+    lexicon_term: diagnoses
+    evidence:
+      status: existing_mapping_schema_unverified
+      resources: [medpar_existing_mapping]
+    mapping:
+      kind: array
+      type: "VARCHAR[]"
+      optional: true
+      drop_nulls: true
+      description: Array of diagnosis codes per record using the first available complete source layout.
+      reference: internal harmonization mapping
+      source_component_sets:
+        - [DGNSCD1, DGNSCD2, DGNSCD3, DGNSCD4, DGNSCD5, DGNSCD6, DGNSCD7, DGNSCD8, DGNSCD9, DGNSCD10,
+           DGNSCD11, DGNSCD12, DGNSCD13, DGNSCD14, DGNSCD15, DGNSCD16, DGNSCD17, DGNSCD18, DGNSCD19, DGNSCD20,
+           DGNSCD21, DGNSCD22, DGNSCD23, DGNSCD24, DGNSCD25]
+        - [medpar_dgns_cd_1, medpar_dgns_cd_2, medpar_dgns_cd_3, medpar_dgns_cd_4, medpar_dgns_cd_5,
+           medpar_dgns_cd_6, medpar_dgns_cd_7, medpar_dgns_cd_8, medpar_dgns_cd_9, medpar_dgns_cd_10,
+           medpar_dgns_cd_11, medpar_dgns_cd_12, medpar_dgns_cd_13, medpar_dgns_cd_14, medpar_dgns_cd_15,
+           medpar_dgns_cd_16, medpar_dgns_cd_17, medpar_dgns_cd_18, medpar_dgns_cd_19, medpar_dgns_cd_20,
+           medpar_dgns_cd_21, medpar_dgns_cd_22, medpar_dgns_cd_23, medpar_dgns_cd_24, medpar_dgns_cd_25]
+        - [dgns_cd01, dgns_cd02, dgns_cd03, dgns_cd04, dgns_cd05, dgns_cd06, dgns_cd07, dgns_cd08, dgns_cd09, dgns_cd10,
+           dgns_cd11, dgns_cd12, dgns_cd13, dgns_cd14, dgns_cd15, dgns_cd16, dgns_cd17, dgns_cd18, dgns_cd19, dgns_cd20,
+           dgns_cd21, dgns_cd22, dgns_cd23, dgns_cd24, dgns_cd25]
+        - [dgns_cd1, dgns_cd2, dgns_cd3, dgns_cd4, dgns_cd5, dgns_cd6, dgns_cd7, dgns_cd8, dgns_cd9, dgns_cd10,
+           dgns_cd11, dgns_cd12, dgns_cd13, dgns_cd14, dgns_cd15, dgns_cd16, dgns_cd17, dgns_cd18, dgns_cd19, dgns_cd20,
+           dgns_cd21, dgns_cd22, dgns_cd23, dgns_cd24, dgns_cd25]
+      element_cast: >
+        CASE
+          WHEN TRIM(CAST({column_name} AS VARCHAR)) = '' THEN NULL
+          ELSE TRIM(CAST({column_name} AS VARCHAR))
+        END
+      cast:
+        "*": "{column_name}"

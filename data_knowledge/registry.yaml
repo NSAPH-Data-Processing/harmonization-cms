@@ -1,0 +1,11 @@
+schema_version: 1
+
+projects:
+  medicare_partb_outpatient:
+    context: projects/medicare_partb_outpatient/context.yaml
+  medicare_medpar_inpatient:
+    context: projects/medicare_medpar_inpatient/context.yaml
+
+workflows:
+  harmonizecms_table:
+    path: workflows/harmonizecms_table.yaml

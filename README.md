@@ -27,8 +27,14 @@ This repository harmonizes CMS-derived parquet datasets into consistent table ou
 │           ├── ps.yaml                # Per-table harmonization rules (+ optional crosswalks)
 │           ├── ip.yaml
 │           └── ...
+├── data_knowledge/                    # Project contexts, shared lexicon, resources, workflow profiles
+│   ├── registry.yaml
+│   ├── lexicon.yaml
+│   ├── workflows/
+│   └── projects/
 ├── harmonizecms/
 │   ├── harmonizer.py                  # Core harmonization logic (DuckDB) + optional crosswalk joins
+│   ├── yaml_creation.py               # Inspect contexts and render YAML artifacts
 │   ├── qc.py                          # QC generation (DuckDB) + optional crosswalk QC
 │   ├── io.py                          # Input parquet discovery
 │   ├── create_dir_paths.py            # Create local data links + folder structure
@@ -41,6 +47,28 @@ This repository harmonizes CMS-derived parquet datasets into consistent table ou
 ├── pyproject.toml
 └── README.md
 ```
+
+## Create YAML from a data context
+
+The `data_knowledge/` registry separates project-specific facts and resources
+from the shared YAML workflow. Inspect a project context and render only
+selected canonical output columns:
+
+```bash
+python -m harmonizecms.yaml_creation list-contexts
+python -m harmonizecms.yaml_creation inspect medicare_partb_outpatient \
+  --columns bene_id clm_from_dt diagnoses
+python -m harmonizecms.yaml_creation generate medicare_partb_outpatient \
+  --columns bene_id clm_from_dt diagnoses --output-dir /tmp/partb-preview
+```
+
+Project packages hold field mappings, evidence status, resource links, years,
+and unresolved source details. The shared lexicon keeps equivalent outputs
+consistent across projects, including `diagnoses` in Part B and MedPAR.
+Generated files are previews: review them against project evidence and parsed
+schemas before placing them in active `conf/` paths or running harmonization.
+See [data_knowledge/README.md](data_knowledge/README.md) for the package
+structure and instructions for adding another project context.
 
 ## Setup
 

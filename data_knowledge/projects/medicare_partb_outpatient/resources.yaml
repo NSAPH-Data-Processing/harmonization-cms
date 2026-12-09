@@ -1,0 +1,77 @@
+schema_version: 1
+
+resources:
+  partb_context:
+    kind: internal_context
+    title: Medicare Part B outpatient mapping context
+    path: ../../../partb_outpatient_context.md
+    supports: Project scope, intended grain, year scope, requested field interpretation, and workflow constraints.
+
+  resdac_outpatient:
+    kind: public_data_documentation
+    title: ResDAC Outpatient data documentation
+    url: https://resdac.org/cms-data/files/op-ffs/data-documentation
+    accessed_on: 2026-11-23
+    supports: Product identification, base claim grain, and diagnosis slot inventory.
+
+  resdac_bene_id:
+    kind: variable_definition
+    title: Encrypted CCW beneficiary ID
+    url: https://resdac.org/cms-data/variables/encrypted-ccw-beneficiary-id
+    accessed_on: 2026-11-23
+
+  resdac_clm_id:
+    kind: variable_definition
+    title: Claim ID
+    url: https://resdac.org/cms-data/variables/claim-id
+    accessed_on: 2026-11-23
+
+  resdac_clm_from_dt:
+    kind: variable_definition
+    title: Claim date FFS
+    url: https://resdac.org/cms-data/variables/claim-date-ffs
+    accessed_on: 2026-11-23
+
+  resdac_clm_thru_dt:
+    kind: variable_definition
+    title: Claim through date FFS
+    url: https://resdac.org/cms-data/variables/claim-through-date-ffs
+    accessed_on: 2026-11-23
+
+  resdac_clm_fac_type_cd:
+    kind: variable_definition
+    title: Claim facility type code FFS
+    url: https://resdac.org/cms-data/variables/claim-facility-type-code-ffs
+    accessed_on: 2026-11-23
+
+  resdac_clm_freq_cd:
+    kind: variable_definition
+    title: Claim frequency code FFS
+    url: https://resdac.org/cms-data/variables/claim-frequency-code-ffs
+    accessed_on: 2026-11-23
+
+  resdac_ptnt_dschrg_stus_cd:
+    kind: variable_definition
+    title: Patient discharge status code FFS
+    url: https://resdac.org/cms-data/variables/patient-discharge-status-code-ffs
+    accessed_on: 2026-11-23
+
+  resdac_prncpal_dgns_cd:
+    kind: variable_definition
+    title: Claim principal diagnosis code FFS
+    url: https://resdac.org/cms-data/variables/claim-principal-diagnosis-code-ffs
+    accessed_on: 2026-11-23
+
+  resdac_icd_dgns_cd1:
+    kind: variable_definition
+    title: Claim diagnosis code I FFS
+    url: https://resdac.org/cms-data/variables/claim-diagnosis-code-i-ffs
+    accessed_on: 2026-11-23
+    supports: ResDAC describes diagnosis slots ICD_DGNS_CD1 through ICD_DGNS_CD25 and notes slot 1 duplicates the principal diagnosis.
+
+  parsed_parquet_schemas:
+    kind: parsed_dataset_schema_inventory
+    status: unavailable
+    years: [2016, 2017, 2018]
+    location: null
+    supports: No source Parquet types, date encodings, or year-specific field presence have been confirmed yet.

@@ -1,0 +1,91 @@
+schema_version: 1
+
+terms:
+  bene_id:
+    label: Beneficiary identifier
+    preferred_output_name: bene_id
+    aliases: [BENE_ID, bene_id]
+    definition: Encrypted CCW beneficiary identifier.
+    harmonization_references:
+      - conf/datasets/medicare_medpar/ip.yaml
+
+  clm_id:
+    label: Claim identifier
+    preferred_output_name: clm_id
+    aliases: [CLM_ID, clm_id]
+    definition: CCW claim identifier.
+
+  nch_clm_type_cd:
+    label: National Claims History claim type code
+    preferred_output_name: nch_clm_type_cd
+    aliases: [NCH_CLM_TYPE_CD, nch_clm_type_cd]
+    definition: Claim type code from the National Claims History record.
+
+  nch_near_line_rec_ident_cd:
+    label: National Claims History near-line record identifier code
+    preferred_output_name: nch_near_line_rec_ident_cd
+    aliases: [NCH_NEAR_LINE_REC_IDENT_CD, nch_near_line_rec_ident_cd]
+    definition: Near-line record identifier code from the National Claims History record.
+
+  clm_from_dt:
+    label: Claim statement from date
+    preferred_output_name: clm_from_dt
+    aliases: [CLM_FROM_DT, clm_from_dt]
+    definition: Statement covers from date.
+
+  clm_thru_dt:
+    label: Claim statement through date
+    preferred_output_name: clm_thru_dt
+    aliases: [CLM_THRU_DT, clm_thru_dt]
+    definition: Statement covers through date.
+
+  year:
+    label: File or record year
+    preferred_output_name: year
+    aliases: [medpar_yr_num, year]
+    definition: Year value as defined by the source dataset and project context.
+
+  admission_date:
+    label: Admission date
+    preferred_output_name: admission_date
+    aliases: [medpar_admsn_dt, admsn_dt, admsndt, admission_date]
+    definition: Date of admission.
+
+  discharge_date:
+    label: Discharge date
+    preferred_output_name: discharge_date
+    aliases: [medpar_dschrg_dt, dschrg_dt, dschrgdt, discharge_date]
+    definition: Date of discharge.
+
+  clm_fac_type_cd:
+    label: Claim facility type code
+    preferred_output_name: clm_fac_type_cd
+    aliases: [CLM_FAC_TYPE_CD, clm_fac_type_cd]
+    definition: Facility type code, a component of institutional type of bill.
+
+  clm_freq_cd:
+    label: Claim frequency code
+    preferred_output_name: clm_freq_cd
+    aliases: [CLM_FREQ_CD, clm_freq_cd]
+    definition: Claim frequency or sequence code, the third type-of-bill component.
+
+  ptnt_dschrg_stus_cd:
+    label: Patient discharge status code
+    preferred_output_name: ptnt_dschrg_stus_cd
+    aliases: [PTNT_DSCHRG_STUS_CD, ptnt_dschrg_stus_cd]
+    definition: Patient status as of the claim through date.
+
+  prncpal_dgns_cd:
+    label: Principal diagnosis code
+    preferred_output_name: prncpal_dgns_cd
+    aliases: [PRNCPAL_DGNS_CD, prncpal_dgns_cd]
+    definition: Principal diagnosis code; documented as redundant with diagnosis slot 1.
+
+  diagnoses:
+    label: Ordered diagnosis codes
+    preferred_output_name: diagnoses
+    aliases: [diagnoses, icd_dgns_cd]
+    source_name_patterns: ["ICD_DGNS_CD{1..25}"]
+    definition: Ordered diagnosis code slots. Preserve the project's documented slot semantics.
+    harmonization_references:
+      - conf/datasets/medicare_medpar/ip.yaml

@@ -1,0 +1,39 @@
+schema_version: 1
+project_id: medicare_partb_outpatient
+title: Original Medicare FFS Outpatient base claims
+workflow_id: harmonizecms_table
+
+knowledge:
+  lexicon: ../../lexicon.yaml
+  fields: fields.yaml
+  resources: resources.yaml
+
+dataset:
+  dataset_dir: medicare_partb
+  dataset_file: partb_outpatient.yaml
+  table_name: partb
+  description: Claim-level mapping for Original Medicare FFS Outpatient base claims.
+  path_pattern: []
+
+datapaths:
+  profile_name: medicare_partb
+  dirs:
+    input: null
+    output:
+      partb: null
+
+source:
+  product: Original Medicare Fee-for-Service Outpatient base claim file
+  grain: Claim-level
+  file_years: [2016, 2017, 2018]
+  year_semantics: File year; do not substitute claim year or service-date year without evidence.
+  schema_inventory:
+    status: unavailable
+    resource_id: parsed_parquet_schemas
+    notes: Parsed 2016-2018 Parquet schemas were not available when this context pack was created.
+
+constraints:
+  - Keep path_pattern empty until the approved source layout is recorded.
+  - Do not infer source Parquet types, date encodings, or field availability from SAS names.
+  - Use only explicitly selected fields when rendering a dataset mapping.
+  - Preserve complete ordered diagnosis components and the documented slot 1 relationship.

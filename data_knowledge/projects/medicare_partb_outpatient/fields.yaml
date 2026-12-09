@@ -1,0 +1,135 @@
+schema_version: 1
+
+fields:
+  bene_id:
+    lexicon_term: bene_id
+    evidence:
+      status: definition_documented_schema_unverified
+      resources: [resdac_bene_id]
+    mapping:
+      source: BENE_ID
+      type: VARCHAR
+      description: Encrypted CCW beneficiary identifier.
+      cast:
+        "*": "TRY_CAST({column_name} AS VARCHAR)"
+
+  clm_id:
+    lexicon_term: clm_id
+    evidence:
+      status: definition_documented_schema_unverified
+      resources: [resdac_clm_id]
+    mapping:
+      source: CLM_ID
+      type: VARCHAR
+      description: CCW claim identifier.
+      cast:
+        "*": "TRY_CAST({column_name} AS VARCHAR)"
+
+  nch_clm_type_cd:
+    lexicon_term: nch_clm_type_cd
+    evidence:
+      status: requested_source_schema_unverified
+      resources: []
+    mapping:
+      source: NCH_CLM_TYPE_CD
+      type: VARCHAR
+      description: National Claims History claim type code.
+      cast:
+        "*": "TRY_CAST({column_name} AS VARCHAR)"
+
+  nch_near_line_rec_ident_cd:
+    lexicon_term: nch_near_line_rec_ident_cd
+    evidence:
+      status: requested_source_schema_unverified
+      resources: []
+    mapping:
+      source: NCH_NEAR_LINE_REC_IDENT_CD
+      type: VARCHAR
+      description: National Claims History near-line record identifier code.
+      cast:
+        "*": "TRY_CAST({column_name} AS VARCHAR)"
+
+  clm_from_dt:
+    lexicon_term: clm_from_dt
+    evidence:
+      status: definition_documented_type_encoding_unverified
+      resources: [resdac_clm_from_dt]
+    mapping:
+      source: CLM_FROM_DT
+      type: DATE
+      description: Statement covers from date; source Parquet type and encoding are unverified.
+
+  clm_thru_dt:
+    lexicon_term: clm_thru_dt
+    evidence:
+      status: definition_documented_type_encoding_unverified
+      resources: [resdac_clm_thru_dt]
+    mapping:
+      source: CLM_THRU_DT
+      type: DATE
+      description: Statement covers through date; source Parquet type and encoding are unverified.
+
+  clm_fac_type_cd:
+    lexicon_term: clm_fac_type_cd
+    evidence:
+      status: definition_documented_schema_unverified
+      resources: [resdac_clm_fac_type_cd]
+    mapping:
+      source: CLM_FAC_TYPE_CD
+      type: VARCHAR
+      description: Facility type code, a component of institutional type of bill.
+      cast:
+        "*": "TRY_CAST({column_name} AS VARCHAR)"
+
+  clm_freq_cd:
+    lexicon_term: clm_freq_cd
+    evidence:
+      status: definition_documented_schema_unverified
+      resources: [resdac_clm_freq_cd]
+    mapping:
+      source: CLM_FREQ_CD
+      type: VARCHAR
+      description: Claim frequency/sequence code, the third type-of-bill component.
+      cast:
+        "*": "TRY_CAST({column_name} AS VARCHAR)"
+
+  ptnt_dschrg_stus_cd:
+    lexicon_term: ptnt_dschrg_stus_cd
+    evidence:
+      status: definition_documented_schema_unverified
+      resources: [resdac_ptnt_dschrg_stus_cd]
+    mapping:
+      source: PTNT_DSCHRG_STUS_CD
+      type: VARCHAR
+      description: Patient status as of the claim through date.
+      cast:
+        "*": "TRY_CAST({column_name} AS VARCHAR)"
+
+  prncpal_dgns_cd:
+    lexicon_term: prncpal_dgns_cd
+    evidence:
+      status: definition_documented_schema_unverified
+      resources: [resdac_prncpal_dgns_cd]
+    mapping:
+      source: PRNCPAL_DGNS_CD
+      type: VARCHAR
+      description: Principal diagnosis code; ResDAC documents this as redundant with ICD_DGNS_CD1.
+      cast:
+        "*": "TRY_CAST({column_name} AS VARCHAR)"
+
+  diagnoses:
+    lexicon_term: diagnoses
+    evidence:
+      status: source_variables_documented_schema_unverified
+      resources: [resdac_icd_dgns_cd1]
+    mapping:
+      kind: array
+      type: "VARCHAR[]"
+      description: Ordered ICD diagnosis code slots 1-25; slot 1 duplicates the principal diagnosis field.
+      source_component_sets:
+        - [ICD_DGNS_CD1, ICD_DGNS_CD2, ICD_DGNS_CD3, ICD_DGNS_CD4, ICD_DGNS_CD5,
+           ICD_DGNS_CD6, ICD_DGNS_CD7, ICD_DGNS_CD8, ICD_DGNS_CD9, ICD_DGNS_CD10,
+           ICD_DGNS_CD11, ICD_DGNS_CD12, ICD_DGNS_CD13, ICD_DGNS_CD14, ICD_DGNS_CD15,
+           ICD_DGNS_CD16, ICD_DGNS_CD17, ICD_DGNS_CD18, ICD_DGNS_CD19, ICD_DGNS_CD20,
+           ICD_DGNS_CD21, ICD_DGNS_CD22, ICD_DGNS_CD23, ICD_DGNS_CD24, ICD_DGNS_CD25]
+      element_cast: "TRY_CAST({column_name} AS VARCHAR)"

@@ -16,5 +16,8 @@ dependencies = [
   "omegaconf"
 ]
 
+[project.scripts]
+yaml-creation = "harmonizecms.yaml_creation:main"
+
 [tool.setuptools]
 packages = ["harmonizecms"]

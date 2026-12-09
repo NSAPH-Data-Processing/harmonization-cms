@@ -1,0 +1,42 @@
+schema_version: 1
+project_id: medicare_medpar_inpatient
+title: Medicare MedPAR inpatient admissions
+workflow_id: harmonizecms_table
+
+knowledge:
+  lexicon: ../../lexicon.yaml
+  fields: fields.yaml
+  resources: resources.yaml
+
+dataset:
+  dataset_dir: medicare_medpar
+  dataset_file: ip.yaml
+  table_name: ip
+  description: Inpatient admissions view. Harmonizes MedPar inpatient admissions across years and source layouts.
+  path_pattern:
+    - "{basepath}/{year}/medpar*/part-*.parquet"
+    - "{basepath}/{year}/mp*/part-*.parquet"
+
+datapaths:
+  profile_name: medicare_medpar
+  dirs:
+    input: null
+    crosswalks:
+      bene_xwalk: null
+    output:
+      ip: null
+
+source:
+  product: Medicare Provider Analysis and Review (MedPAR) inpatient admissions
+  grain: Inpatient stay record
+  file_years: [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022]
+  year_semantics: Source file year as configured in the MedPAR batch configuration.
+  schema_inventory:
+    status: unavailable
+    resource_id: parsed_parquet_schemas
+    notes: The repository contains a mapping but no parsed source schema inventory.
+
+constraints:
+  - Preserve the ordered diagnosis component alternatives from the existing mapping.
+  - Treat source layouts and date representations as unverified until inspected by year.
+  - Do not infer local input paths from the datapaths placeholders.
