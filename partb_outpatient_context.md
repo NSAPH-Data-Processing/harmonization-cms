@@ -5,7 +5,7 @@
 Use this file to guide an AI coding agent developing and reviewing the Medicare Part B outpatient harmonization configuration requested by [issue #39](https://github.com/NSAPH-Data-Processing/harmonization-cms/issues/39). The workflow must produce two YAML files inside this repository's `conf/` directory:
 
 - Datapaths profile: `conf/datapaths/medicare_partb.yaml`.
-- Per-table dataset mapping: `conf/datasets/medicare_partb/partb.yaml` (with `table_name: partb`).
+- Per-table dataset mapping: `conf/datasets/medicare_partb/partb_outpatient.yaml` (with `table_name: partb`).
 
 These are separate files with separate purposes: the datapaths YAML describes local input/output folders and links; the dataset YAML describes the source path pattern and output column mappings. Do not put either deliverable at the repository root or outside `conf/`. This context is guidance; it is not either YAML file and does not establish that any mapping or validation has passed.
 
@@ -28,7 +28,7 @@ The two required YAML deliverables are separate from each other and from executi
 - `conf/config.yaml` maps runner table names to table YAML paths and supplies paths for a single-table/year run.
 - `conf/snakemake.yaml` supplies input/output paths, table names, and years for a batch run; the `Snakefile` runs harmonization followed by QC.
 - `conf/datapaths/medicare_partb.yaml` describes local links and output folders. Creating those paths is a separate setup step (`python -m harmonizecms.create_dir_paths`); it does not validate or configure source mappings.
-- `conf/datasets/medicare_partb/partb.yaml` defines the `partb` table mapping and belongs in the `medicare_partb` dataset directory.
+- `conf/datasets/medicare_partb/partb_outpatient.yaml` defines the `partb` table mapping and belongs in the `medicare_partb` dataset directory.
 
 Draft both required deliverables under the paths above using the evidence available, and mark unresolved source details in the files. Finalize and run them only after owner confirmation of the source product/grain, approved input layout, and per-year schemas. Keep `partb` consistent in the dataset YAML `table_name`, `conf/config.yaml` table mapping, Snakemake table list, and output paths as applicable. Update runner or batch configuration only when needed to make the requested workflow usable; those files are not substitutes for either required deliverable. Any batch years must be exactly `[2016, 2017, 2018]`.
 
@@ -94,7 +94,7 @@ The screenshot requests beneficiary and claim identifiers, statement dates, faci
 3. Map only evidence-backed fields. Cite the CMS documentation and schema evidence in the mapping ledger; keep proposed mappings distinct from verified mappings. ResDAC supports the requested SAS field names, including ICD_DGNS_CD1-25, but the 2016-2018 parquet schemas must still confirm actual column availability and input types. Preserve ordered source alternatives only when equivalence is documented.
 4. Choose explicit output types and casts after reviewing the per-year parquet schemas. Preserve identifiers and diagnosis/code values as strings to retain leading zeros and alphanumeric values. Specify date parsing, sentinel handling, and array construction only from confirmed source representations. Ensure the 25 diagnosis slots use a complete, ordered component list in every supported layout.
 5. For each output, record its per-year source name(s), observed input type, cast or derivation, definition, reference, and supporting schema evidence. Review the generated mapping report against this ledger.
-6. Write the proposed per-table mapping to `conf/datasets/medicare_partb/partb.yaml` and the datapaths profile to `conf/datapaths/medicare_partb.yaml`. Set the dataset YAML's `table_name` to `partb`. Keep `path_pattern` empty until the approved HPC parquet layout/pattern is supplied; do not invent real paths or glob patterns. Add only supported YAML fields and documented runner/config changes. A missing required source or unresolved difference in meaning is a question/blocker, not a reason to fabricate a mapping.
+6. Write the per-table mapping to `conf/datasets/medicare_partb/partb_outpatient.yaml` and the datapaths profile to `conf/datapaths/medicare_partb.yaml`. Set the dataset YAML's `table_name` to `partb`. Keep `path_pattern` empty until the approved HPC parquet layout/pattern is supplied; do not invent real paths or glob patterns. Add only supported YAML fields and documented runner/config changes. A missing required source or unresolved difference in meaning is a question/blocker, not a reason to fabricate a mapping.
 
 ## 6. Workflow and validation
 

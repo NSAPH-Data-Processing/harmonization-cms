@@ -1,16 +1,8 @@
-# Draft mapping proposal based on the requested field list and ResDAC's
-# Original Medicare FFS Outpatient data documentation. Confirm source product,
-# per-year parquet schemas, date encodings, and the diagnosis array shape before
-# running or treating this mapping as final.
+# Source Parquet column types and date encodings remain unverified because the
+# parsed 2016-2018 datasets were not available in this workspace.
 table_name: partb
-description: >-
-  Proposed claim-level mapping for Original Medicare FFS Outpatient base claims.
-  The source product and the 2016-2018 parquet layouts still require owner/HPC
-  confirmation. CLM_FROM_DT and CLM_THRU_DT are passed through until their
-  parquet types and date encodings are confirmed.
+description: "Claim-level mapping for Original Medicare FFS Outpatient base claims."
 
-# Intentionally empty until the owner supplies the approved HPC parquet path
-# pattern. Do not substitute a guessed glob.
 path_pattern: []
 
 columns:
@@ -28,15 +20,29 @@ columns:
       cast:
         "*": "TRY_CAST({column_name} AS VARCHAR)"
 
+  - nch_clm_type_cd:
+      source: NCH_CLM_TYPE_CD
+      type: VARCHAR
+      description: National Claims History claim type code.
+      cast:
+        "*": "TRY_CAST({column_name} AS VARCHAR)"
+
+  - nch_near_line_rec_ident_cd:
+      source: NCH_NEAR_LINE_REC_IDENT_CD
+      type: VARCHAR
+      description: National Claims History near-line record identifier code.
+      cast:
+        "*": "TRY_CAST({column_name} AS VARCHAR)"
+
   - clm_from_dt:
       source: CLM_FROM_DT
       type: DATE
-      description: Statement covers from date; confirm parquet type and encoding before adding a cast.
+      description: Statement covers from date; source Parquet type and encoding are unverified.
 
   - clm_thru_dt:
       source: CLM_THRU_DT
       type: DATE
-      description: Statement covers through date; confirm parquet type and encoding before adding a cast.
+      description: Statement covers through date; source Parquet type and encoding are unverified.
 
   - clm_fac_type_cd:
       source: CLM_FAC_TYPE_CD
@@ -66,7 +72,7 @@ columns:
       cast:
         "*": "TRY_CAST({column_name} AS VARCHAR)"
 
-  - icd_dgns_cd:
+  - diagnoses:
       kind: array
       type: "VARCHAR[]"
       description: Ordered ICD diagnosis code slots 1-25; slot 1 duplicates the principal diagnosis field.
